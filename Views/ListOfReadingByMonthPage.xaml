@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:Class="SampleMauiMvvmApp.Views.ListOfReadingByMonthPage"
+             Title="{Binding MyTitle}"
+             x:DataType="viewmodel:MonthViewModel"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="*,Auto">
+        <RefreshView Grid.Row="0"
+                     IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding listReadings}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Reading">
+                        <Frame Margin="12,6" Padding="0" CornerRadius="14" HasShadow="False"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                               BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MonthViewModel}}, Path=GoToCustomerDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="4,52,*,*" Padding="0,12,12,12">
+                                <!-- Status bar -->
+                                <BoxView Grid.Column="0" CornerRadius="4,0,0,4"
+                                         Color="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                         IsVisible="{Binding ReadingSync}" />
+                                <BoxView Grid.Column="0" CornerRadius="4,0,0,4"
+                                         Color="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}"
+                                         IsVisible="{Binding ReadingTaken}" />
+
+                                <!-- Icon -->
+                                <Border Grid.Column="1" Margin="8,0"
+                                        StrokeShape="RoundRectangle 24" StrokeThickness="0"
+                                        HeightRequest="40" WidthRequest="40"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Success100}, Dark={StaticResource Neutral700}}"
+                                        VerticalOptions="Center" HorizontalOptions="Center"
+                                        IsVisible="{Binding ReadingSync}">
+                                    <Label Text="✓" FontSize="18" FontFamily="OpenSansSemibold"
+                                           TextColor="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Border Grid.Column="1" Margin="8,0"
+                                        StrokeShape="RoundRectangle 24" StrokeThickness="0"
+                                        HeightRequest="40" WidthRequest="40"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Brand50}, Dark={StaticResource Neutral700}}"
+                                        VerticalOptions="Center" HorizontalOptions="Center"
+                                        IsVisible="{Binding ReadingTaken}">
+                                    <Label Text="●" FontSize="18"
+                                           TextColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+
+                                <!-- Customer -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
+                                    <Label Text="CUSTOMER" Style="{StaticResource OverlineLabel}" />
+                                    <Label Text="{Binding CUSTOMER_NUMBER}"
+                                           Style="{StaticResource SubtitleLabel}" />
+                                    <Label Text="{Binding CUSTOMER_NAME}" Style="{StaticResource CaptionLabel}" />
+                                </VerticalStackLayout>
+
+                                <!-- Reading -->
+                                <VerticalStackLayout Grid.Column="3" Spacing="3" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="READING" Style="{StaticResource OverlineLabel}" HorizontalOptions="End" />
+                                    <Label Text="{Binding CURRENT_READING}"
+                                           Style="{StaticResource LargeLabel}"
+                                           TextColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}"
+                                           HorizontalOptions="End" />
+                                    <Label Text="{Binding AREA}" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Bottom action bar -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" Padding="12,8,12,20" ColumnSpacing="10"
+              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral900}}">
+            <BoxView Grid.ColumnSpan="2" HeightRequest="1" VerticalOptions="Start"
+                     Color="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}" />
+            <Button Grid.Column="0" Text="Go Back"
+                    Style="{StaticResource SecondaryButton}"
+                    HeightRequest="48"
+                    Command="{Binding GoBackCommand}" />
+            <Button Grid.Column="1" Text="Sync Now"
+                    Style="{StaticResource PrimaryButton}"
+                    HeightRequest="48"
+                    Command="{Binding SyncByMonthIdCommand}" />
+        </Grid>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.RowSpan="2" />
+    </Grid>
+</ContentPage>

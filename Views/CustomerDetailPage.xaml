@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="SampleMauiMvvmApp.Views.CustomerDetailPage"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:modelwrapper="clr-namespace:SampleMauiMvvmApp.ModelWrappers"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:DataType="viewmodel:CustomerDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="12,8,12,32">
+
+            <!-- ── CUSTOMER DETAILS CARD ── -->
+            <Label Text="CUSTOMER DETAILS" Style="{StaticResource SectionHeader}" />
+
+            <Frame Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Area row -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="AREA" Style="{StaticResource OverlineLabel}" />
+                            <Label Text="{Binding CustStateErf}"
+                                   FontSize="18"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}" />
+                        </VerticalStackLayout>
+                        <Border Style="{StaticResource iconBtnContainer}" Grid.Column="1">
+                            <ImageButton Source="pencil_icon.jpg"
+                                         Command="{Binding UpdateCustomerLocationCommand}"
+                                         BackgroundColor="Transparent"
+                                         HeightRequest="24" WidthRequest="24" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <!-- Location row -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="LOCATION" Style="{StaticResource OverlineLabel}" />
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{Binding Latitude, StringFormat='Lat: {0}'}"
+                                       Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                                <Image HeightRequest="14" WidthRequest="14" VerticalOptions="Center">
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsLocationSet}" Value="True">
+                                            <Setter Property="Source" Value="success_icon.jpg" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsLocationSet}" Value="False">
+                                            <Setter Property="Source" Value="failed_icon.png" />
+                                        </DataTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{Binding Longitude, StringFormat='Lon: {0}'}"
+                                       Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                                <Image HeightRequest="14" WidthRequest="14" VerticalOptions="Center">
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsLocationSet}" Value="True">
+                                            <Setter Property="Source" Value="success_icon.jpg" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsLocationSet}" Value="False">
+                                            <Setter Property="Source" Value="failed_icon.png" />
+                                        </DataTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                            </HorizontalStackLayout>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Danger100}, Dark={StaticResource Neutral700}}"
+                                    StrokeShape="RoundRectangle 6" StrokeThickness="0"
+                                    Padding="8,3" HorizontalOptions="Start">
+                                <Label Text="Location not set"
+                                       FontSize="11" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsLocationSet}" Value="True">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsLocationSet}" Value="False">
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Border>
+                        </VerticalStackLayout>
+                        <Border Style="{StaticResource iconBtnContainer}" Grid.Column="1">
+                            <ImageButton Source="map_icon.png"
+                                         Command="{Binding OpenMapPageCommand}"
+                                         BackgroundColor="Transparent"
+                                         HeightRequest="24" WidthRequest="24" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <!-- Meter No row -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="METER NO" Style="{StaticResource OverlineLabel}" x:Name="MeterNumberLabel" />
+                            <Label Text="{Binding MeterNumber}"
+                                   FontSize="17" FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Neutral900}, Dark={StaticResource Neutral100}}" />
+                        </VerticalStackLayout>
+                        <Border Style="{StaticResource iconBtnContainer}" Grid.Column="1">
+                            <ImageButton Source="pencil_icon.jpg"
+                                         Command="{Binding UpdateCustomerMeterNoCommand}"
+                                         BackgroundColor="Transparent"
+                                         HeightRequest="24" WidthRequest="24" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <!-- Phone row -->
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="PHONE NO" Style="{StaticResource OverlineLabel}" />
+                        <Label Text="{Binding Custphone1}"
+                               FontSize="17" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Neutral900}, Dark={StaticResource Neutral100}}" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── METER READINGS CARD ── -->
+            <Label Text="METER READINGS" Style="{StaticResource SectionHeader}" />
+
+            <Frame Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Previous / Current split -->
+                    <Grid ColumnDefinitions="*,1,*" ColumnSpacing="0">
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="PREVIOUS" Style="{StaticResource OverlineLabel}" HorizontalOptions="Center" />
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral700}}"
+                                    StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                    Padding="16,10">
+                                <Label Text="{Binding CustPrevReading}"
+                                       FontSize="30" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Neutral600}, Dark={StaticResource Neutral400}}"
+                                       HorizontalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <BoxView Grid.Column="1"
+                                 Color="{AppThemeBinding Light={StaticResource Neutral200}, Dark={StaticResource Neutral700}}"
+                                 WidthRequest="1" VerticalOptions="Fill" Margin="0,8" />
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="CURRENT" Style="{StaticResource OverlineLabel}" HorizontalOptions="Center" />
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Brand50}, Dark={StaticResource Neutral700}}"
+                                    StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                    Padding="16,10">
+                                <Label Text="{Binding CustCurrentReading}"
+                                       FontSize="30" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}"
+                                       HorizontalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Total usage -->
+                    <VerticalStackLayout IsVisible="{Binding IsCurrentReading}" Spacing="4"
+                                         HorizontalOptions="Center">
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Label Text="TOTAL USAGE" Style="{StaticResource OverlineLabel}" HorizontalOptions="Center" />
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Danger100}, Dark={StaticResource Neutral700}}"
+                                StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                Padding="20,8" HorizontalOptions="Center">
+                            <Label Text="{Binding TotalUsage}"
+                                   FontSize="26" FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                   HorizontalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── NEW ENTRY CARD ── -->
+            <Label Text="NEW ENTRY" Style="{StaticResource SectionHeader}" />
+
+            <Frame Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Reading entry -->
+                    <Frame Style="{StaticResource InputFrame}" HeightRequest="54">
+                        <Entry Placeholder="Enter new reading"
+                               Keyboard="Numeric"
+                               Text="{Binding VmReading.C_reading}"
+                               FontSize="16"
+                               VerticalTextAlignment="Center" />
+                    </Frame>
+
+                    <!-- Comment expander -->
+                    <toolkit:Expander>
+                        <toolkit:Expander.Header>
+                            <HorizontalStackLayout Spacing="8" Padding="2,8">
+                                <Label Text="Leave a comment (optional)"
+                                       Style="{StaticResource BodyLabel}"
+                                       FontAttributes="Italic"
+                                       VerticalOptions="Center" />
+                                <Image Source="expand_arrow_icon.png"
+                                       HeightRequest="14" WidthRequest="14"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </toolkit:Expander.Header>
+                        <VerticalStackLayout Spacing="10">
+                            <Frame Style="{StaticResource InputFrame}" HeightRequest="-1" Padding="12,8">
+                                <Editor Placeholder="Type your comment…"
+                                        AutoSize="TextChanges"
+                                        Text="{Binding VmReading.Comment}"
+                                        MinimumHeightRequest="80" />
+                            </Frame>
+                            <HorizontalStackLayout Spacing="8">
+                                <Border Style="{StaticResource iconBtnContainer}">
+                                    <ImageButton Source="camera_icon.jpg"
+                                                 Command="{Binding TakePhotoClickedCommand}"
+                                                 BackgroundColor="Transparent"
+                                                 HeightRequest="24" WidthRequest="24" />
+                                </Border>
+                                <Label Text="Attach photo"
+                                       Style="{StaticResource CaptionLabel}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </toolkit:Expander>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── ACTION BUTTONS ── -->
+            <VerticalStackLayout Spacing="10" Margin="0,16,0,0">
+                <Button Style="{StaticResource PrimaryButton}"
+                        Text="Save Reading"
+                        Command="{Binding CreateReadingCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsUpdate}" Value="true">
+                            <Setter Property="Text" Value="Update Reading" />
+                            <Setter Property="BackgroundColor"
+                                    Value="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Go Back"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding GoBackCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

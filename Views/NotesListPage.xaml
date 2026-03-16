@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewModels="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:DataType="viewModels:NotesViewModel"
+             x:Class="SampleMauiMvvmApp.Views.NotesListPage"
+             Title="My Notes"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Top bar -->
+        <Grid Grid.Row="0" Padding="16,12" ColumnDefinitions="*,Auto"
+              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral900}}">
+            <Label Text="Notes" Style="{StaticResource TitleLabel}" VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="+ New"
+                    Style="{StaticResource PrimaryButton}"
+                    HeightRequest="40"
+                    Padding="16,0"
+                    FontSize="14"
+                    Command="{Binding AddUpdateNoteCommand}" />
+        </Grid>
+
+        <!-- Notes list -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Notes}"
+                        SelectionMode="None"
+                        Margin="0,4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Notes">
+                    <SwipeView Margin="12,4">
+
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItemView>
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Brand400}}"
+                                            StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                                            Padding="20,0" Margin="0,0,4,0">
+                                        <Label Text="Edit"
+                                               FontFamily="OpenSansSemibold"
+                                               FontSize="13"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Border>
+                                </SwipeItemView>
+                                <SwipeItemView>
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                            StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                                            Padding="20,0">
+                                        <Label Text="Delete"
+                                               FontFamily="OpenSansSemibold"
+                                               FontSize="13"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Border>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+
+                        <Frame Padding="16" CornerRadius="14" HasShadow="False"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                               BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+
+                                <!-- Title row -->
+                                <HorizontalStackLayout Spacing="10">
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Warning100}, Dark={StaticResource Neutral700}}"
+                                            StrokeShape="RoundRectangle 8" StrokeThickness="0"
+                                            WidthRequest="4" HeightRequest="20"
+                                            VerticalOptions="Center" />
+                                    <Label Text="{Binding NoteTitle}"
+                                           Style="{StaticResource SubtitleLabel}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <!-- Content preview -->
+                                <Label Grid.Row="1"
+                                       Text="{Binding NoteContent}"
+                                       Style="{StaticResource BodyLabel}"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="3" />
+
+                                <!-- Footer: date + tap hint -->
+                                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Date}"
+                                           Style="{StaticResource CaptionLabel}"
+                                           VerticalOptions="Center" />
+                                    <Label Grid.Column="1"
+                                           Text="Tap to open  ›"
+                                           Style="{StaticResource CaptionLabel}"
+                                           TextColor="{AppThemeBinding Light={StaticResource Brand400}, Dark={StaticResource Brand300}}" />
+                                </Grid>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewModels:NotesViewModel}}, Path=DisplayActionCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="16" Padding="40">
+                    <Label Text="📝" FontSize="56" HorizontalOptions="Center" />
+                    <Label Text="No notes yet"
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Tap '+ New' to create your first note"
+                           Style="{StaticResource CaptionLabel}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

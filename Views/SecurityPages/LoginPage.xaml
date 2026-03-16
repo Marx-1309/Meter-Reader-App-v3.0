@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             x:Class="SampleMauiMvvmApp.Views.SecurityPages.LoginPage"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:DataType="viewmodel:LoginViewModel"
+             Shell.FlyoutBehavior="Disabled"
+             Shell.NavBarIsVisible="False">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsEnabled="False" IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.42*" />
+            <RowDefinition Height="0.58*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top hero section -->
+        <Grid Grid.Row="0"
+              BackgroundColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Neutral900}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Wave background shape -->
+            <BoxView Grid.RowSpan="2" Color="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Neutral900}}" />
+
+            <!-- Logo + animation -->
+            <VerticalStackLayout Grid.Row="0"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="12">
+
+                <Border BackgroundColor="{AppThemeBinding Light=#33FFFFFF, Dark=#33FFFFFF}"
+                        StrokeShape="RoundRectangle 24"
+                        StrokeThickness="0"
+                        Padding="16"
+                        WidthRequest="90"
+                        HeightRequest="90"
+                        HorizontalOptions="Center">
+                    <skia:SKLottieView Source="add_profile.json"
+                                       RepeatCount="-1"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       HeightRequest="58"
+                                       WidthRequest="58" />
+                </Border>
+
+                <Label Text="Meter Reader"
+                       FontSize="26"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       CharacterSpacing="0.5" />
+                <Label Text="Omaruru Town Council"
+                       FontSize="13"
+                       TextColor="#CCFFFFFF"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Wave cutout -->
+            <BoxView Grid.Row="1"
+                     HeightRequest="30"
+                     CornerRadius="30,30,0,0"
+                     BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}" />
+        </Grid>
+
+        <!-- Bottom form section -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="28,0,28,40" Spacing="0">
+
+                <Label Text="Welcome back"
+                       Style="{StaticResource TitleLabel}"
+                       HorizontalOptions="Center"
+                       Margin="0,8,0,4" />
+                <Label Text="Sign in to your account"
+                       Style="{StaticResource CaptionLabel}"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,28" />
+
+                <!-- Username -->
+                <Label Text="USERNAME" Style="{StaticResource OverlineLabel}" />
+                <Frame Style="{StaticResource InputFrame}" Margin="0,6,0,16">
+                    <Entry Placeholder="Enter your username"
+                           Text="{Binding Username}"
+                           Keyboard="Email"
+                           ReturnType="Next" />
+                </Frame>
+
+                <!-- Password -->
+                <Label Text="PASSWORD" Style="{StaticResource OverlineLabel}" />
+                <Frame Style="{StaticResource InputFrame}" Margin="0,6,0,28">
+                    <Entry Placeholder="Enter your password"
+                           Text="{Binding Password}"
+                           IsPassword="True"
+                           ReturnType="Go"
+                           ReturnCommand="{Binding LoginCommand}" />
+                </Frame>
+
+                <!-- Login button -->
+                <Button Text="Sign In"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding LoginCommand}" />
+
+                <!-- Activity indicator -->
+                <ActivityIndicator HorizontalOptions="Center"
+                                   IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Margin="0,16,0,0" />
+
+                <!-- Theme toggle -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8" Margin="0,24,0,0">
+                    <Label Text="Dark mode"
+                           Style="{StaticResource CaptionLabel}"
+                           VerticalOptions="Center" />
+                    <Switch IsToggled="{Binding IsDarkMode}"
+                            Toggled="OnThemeToggled"
+                            VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Label Text="Kinetic Wizard  ·  v1.0"
+                       Style="{StaticResource CaptionLabel}"
+                       HorizontalOptions="Center"
+                       Margin="0,20,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

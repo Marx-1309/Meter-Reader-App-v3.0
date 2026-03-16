@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleMauiMvvmApp.Views.MenuPage"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             x:DataType="viewmodel:MenuViewModel"
+             Title="Menu"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              BackgroundColor="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Neutral900}}"
+              Padding="20,20,20,28">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="APP MENU"
+                       FontSize="11"
+                       FontFamily="OpenSansSemibold"
+                       CharacterSpacing="1.5"
+                       TextColor="#AAFFFFFF" />
+                <Label Text="Quick Access"
+                       FontSize="22"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Curved top edge over header -->
+        <BoxView Grid.Row="1"
+                 HeightRequest="20"
+                 CornerRadius="20,20,0,0"
+                 VerticalOptions="Start"
+                 Margin="0,-10,0,0"
+                 BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}"
+                 ZIndex="1" />
+
+        <!-- Menu grid -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Menus}"
+                        Margin="0,16,0,0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Menu">
+                    <Frame Padding="0" Margin="8,0" CornerRadius="16" HasShadow="False"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                           BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MenuViewModel}}, Path=GoToDetailsCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10" Padding="16" HorizontalOptions="Center">
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Brand50}, Dark={StaticResource Neutral700}}"
+                                    StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                                    HeightRequest="64" WidthRequest="64"
+                                    HorizontalOptions="Center">
+                                <Image Source="{Binding Image}"
+                                       HeightRequest="38" WidthRequest="38"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="{Binding Name}"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   MaxLines="2"
+                                   LineBreakMode="WordWrap"
+                                   TextColor="{AppThemeBinding Light={StaticResource Neutral800}, Dark={StaticResource Neutral200}}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Logout -->
+        <VerticalStackLayout Grid.Row="2" Padding="16,8,16,20" Spacing="10">
+            <BoxView Style="{StaticResource Divider}" />
+            <Button Text="Sign Out"
+                    Style="{StaticResource DangerButton}"
+                    Command="{Binding ConfirmLogoutCommand}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

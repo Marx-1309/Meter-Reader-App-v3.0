@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleMauiMvvmApp.Views.NotesDetailsPage"
+             Title="Note"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="*,Auto" Padding="16,8,16,0">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Title field -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="TITLE" Style="{StaticResource OverlineLabel}" />
+                    <Frame Style="{StaticResource InputFrame}" HeightRequest="54">
+                        <Entry Text="{Binding NoteDetails.NoteTitle}"
+                               Placeholder="Note title…"
+                               FontSize="15"
+                               VerticalTextAlignment="Center" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Content field -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="NOTE" Style="{StaticResource OverlineLabel}" />
+                    <Frame HasShadow="False" CornerRadius="12" Padding="12"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral800}}"
+                           BorderColor="{AppThemeBinding Light={StaticResource Neutral200}, Dark={StaticResource Neutral700}}">
+                        <Editor Text="{Binding NoteDetails.NoteContent}"
+                                Placeholder="Write something…"
+                                FontSize="15"
+                                MinimumHeightRequest="200"
+                                AutoSize="TextChanges" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Date display -->
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="DATE" Style="{StaticResource OverlineLabel}" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="🗓" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding NoteDetails.Date}"
+                               Style="{StaticResource BodyLabel}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Save button pinned to bottom -->
+        <VerticalStackLayout Grid.Row="1" Padding="0,12,0,32" Spacing="10">
+            <BoxView Style="{StaticResource Divider}" />
+            <Button Text="Save Note"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding UpsertNoteCommand}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

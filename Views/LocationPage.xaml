@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleMauiMvvmApp.Views.LocationPage"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:DataType="viewmodel:ReadingViewModel"
+             Title="Locations"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="*,Auto">
+        <RefreshView Grid.Row="0"
+                     Command="{Binding GetLocationsCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding AllLocation}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:LocationReadings">
+                        <Frame Margin="12,6" Padding="0" CornerRadius="14" HasShadow="False"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                               BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:ReadingViewModel}}, Path=GoToListOfUncapturedReadingsByAreaCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="68,*,Auto" Padding="12">
+                                <!-- Icon -->
+                                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Brand50}, Dark={StaticResource Neutral700}}"
+                                        StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                        HeightRequest="48" WidthRequest="48"
+                                        VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Image Source="uncaptured_location.png"
+                                           WidthRequest="28" HeightRequest="28"
+                                           VerticalOptions="Center" HorizontalOptions="Center" />
+                                </Border>
+
+                                <!-- Area Info -->
+                                <VerticalStackLayout Grid.Column="1" Padding="12,0" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding AREANAME}"
+                                           Style="{StaticResource SubtitleLabel}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="Uncaptured readings pending"
+                                           Style="{StaticResource CaptionLabel}" />
+                                </VerticalStackLayout>
+
+                                <!-- Count badge -->
+                                <Border Grid.Column="2"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Danger100}, Dark={StaticResource Neutral700}}"
+                                        StrokeShape="RoundRectangle 20" StrokeThickness="0"
+                                        Padding="12,6" VerticalOptions="Center">
+                                    <Label Text="{Binding NumberOfReadings}"
+                                           FontSize="16"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                           HorizontalOptions="Center" />
+                                </Border>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16" Padding="40">
+                        <Image Source="uncapturedlocation_logo.png" WidthRequest="100" HeightRequest="100"
+                               HorizontalOptions="Center" Opacity="0.5" />
+                        <Label Text="No locations available"
+                               Style="{StaticResource SubtitleLabel}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" Margin="0,12" />
+    </Grid>
+</ContentPage>

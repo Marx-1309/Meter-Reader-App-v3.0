@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══ BRAND ═══ -->
+    <Color x:Key="Brand500">#1A6FD4</Color>
+    <Color x:Key="Brand400">#3B8EE8</Color>
+    <Color x:Key="Brand300">#72B2F5</Color>
+    <Color x:Key="Brand200">#A7CBF6</Color>
+    <Color x:Key="Brand100">#DDEEFF</Color>
+    <Color x:Key="Brand50">#F0F7FF</Color>
+
+    <Color x:Key="Accent500">#E85D26</Color>
+    <Color x:Key="Accent100">#FDEEE6</Color>
+
+    <Color x:Key="Success500">#1DB954</Color>
+    <Color x:Key="Success100">#E6F9EE</Color>
+    <Color x:Key="Warning500">#F5A623</Color>
+    <Color x:Key="Warning100">#FEF5E4</Color>
+    <Color x:Key="Danger500">#E53935</Color>
+    <Color x:Key="Danger100">#FDECEA</Color>
+
+    <!-- ═══ NEUTRALS ═══ -->
+    <Color x:Key="Neutral950">#0D0F12</Color>
+    <Color x:Key="Neutral900">#1A1D23</Color>
+    <Color x:Key="Neutral800">#2C3038</Color>
+    <Color x:Key="Neutral700">#3E4451</Color>
+    <Color x:Key="Neutral600">#565E6D</Color>
+    <Color x:Key="Neutral500">#737B8A</Color>
+    <Color x:Key="Neutral400">#9DA5B3</Color>
+    <Color x:Key="Neutral300">#C4CAD4</Color>
+    <Color x:Key="Neutral200">#DDE1E8</Color>
+    <Color x:Key="Neutral100">#EEF1F5</Color>
+    <Color x:Key="Neutral50">#F7F9FC</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+    <!-- ═══ PRIMARY / INTERACTIVE ═══ -->
+    <Color x:Key="Primary">#1A6FD4</Color>
+    <Color x:Key="Secondary">#DDEEFF</Color>
+    <Color x:Key="Tertiary">#1A6FD4</Color>
+    <Color x:Key="Danger">#E53935</Color>
+    <Color x:Key="SuccessColor">#1DB954</Color>
+    <Color x:Key="WarningColor">#F5A623</Color>
+
+    <!-- ═══ LEGACY ALIASES ═══ -->
+    <Color x:Key="Gray100">#F1F3F6</Color>
+    <Color x:Key="Gray200">#DDE1E8</Color>
+    <Color x:Key="Gray300">#C4CAD4</Color>
+    <Color x:Key="Gray400">#9DA5B3</Color>
+    <Color x:Key="Gray500">#737B8A</Color>
+    <Color x:Key="Gray600">#565E6D</Color>
+    <Color x:Key="Gray900">#1A1D23</Color>
+    <Color x:Key="Gray950">#0D0F12</Color>
+    <Color x:Key="Yellow100Accent">#F7B548</Color>
+    <Color x:Key="Cyan100Accent">#28C2D1</Color>
+    <Color x:Key="Blue100Accent">#1A6FD4</Color>
+
+    <!-- ═══ BRUSHES ═══ -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}" />
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}" />
+
+</ResourceDictionary>

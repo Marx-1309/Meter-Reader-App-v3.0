@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleMauiMvvmApp.Views.ExceptionReadingListPage"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:DataType="viewmodel:ReadingViewModel"
+             Title="Abnormal Readings"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid RowDefinitions="Auto,*">
+        <ActivityIndicator Grid.Row="0"
+                           IsVisible="{Binding IsBusy}"
+                           IsRunning="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           Margin="0,8" />
+
+        <RefreshView Grid.Row="1"
+                     IsEnabled="True"
+                     Command="{Binding GoToExceptionListCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding exceptionReadings}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Reading">
+                        <Frame Margin="12,6" Padding="0" CornerRadius="14" HasShadow="False"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                               BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:ReadingViewModel}}, Path=GoToCustomerDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="4,72,*,*" Padding="0,14,14,14">
+                                <!-- Warning accent bar -->
+                                <BoxView Grid.Column="0" CornerRadius="4,0,0,4"
+                                         Color="{AppThemeBinding Light={StaticResource Warning500}, Dark={StaticResource Warning500}}" />
+
+                                <!-- Usage % badge -->
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="4" Padding="8,0">
+                                    <Label Text="USAGE" Style="{StaticResource OverlineLabel}" HorizontalOptions="Center" />
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Warning100}, Dark={StaticResource Neutral700}}"
+                                            StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                                            Padding="8,4">
+                                        <Label Text="{Binding PercentageChange}"
+                                               FontSize="15" FontFamily="OpenSansSemibold"
+                                               TextColor="{AppThemeBinding Light={StaticResource Warning500}, Dark={StaticResource Warning500}}"
+                                               HorizontalOptions="Center" />
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <!-- Customer info -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
+                                    <Label Text="ERF NUMBER" Style="{StaticResource OverlineLabel}" />
+                                    <Label Text="{Binding ERF_NUMBER}"
+                                           Style="{StaticResource SubtitleLabel}"
+                                           TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}" />
+                                    <Label Text="{Binding METER_NUMBER}" Style="{StaticResource SmallLabel}" />
+                                    <Label Text="{Binding CUSTOMER_NAME}" Style="{StaticResource CaptionLabel}" />
+                                </VerticalStackLayout>
+
+                                <!-- Reading values -->
+                                <VerticalStackLayout Grid.Column="3" Spacing="3" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="READING" Style="{StaticResource OverlineLabel}" HorizontalOptions="End" />
+                                    <Label Text="{Binding CURRENT_READING}"
+                                           Style="{StaticResource LargeLabel}"
+                                           HorizontalOptions="End" />
+                                    <Label Text="{Binding AREA}" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16" Padding="40">
+                        <Label Text="⚠️" FontSize="56" HorizontalOptions="Center" />
+                        <Label Text="No abnormal readings" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                        <Label Text="All consumption looks normal" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

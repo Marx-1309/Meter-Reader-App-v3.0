@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             xmlns:searchHandlers="clr-namespace:SampleMauiMvvmApp.SearchHandlers"
+             x:Class="SampleMauiMvvmApp.Views.UncapturedReadingsPage"
+             Title="{Binding UncapturedReadingsCount}"
+             x:DataType="viewmodel:ReadingViewModel"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsEnabled="False" IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <Shell.SearchHandler>
+        <searchHandlers:CustomerSearchHandler
+            Placeholder="Search by Erf, Name or Meter No"
+            ShowsResults="True"
+            QueryIcon="search"
+            ClearIcon="clear"
+            NavigationRoute="CustomerDetailPage"
+            Readings="{x:Static viewmodel:ReadingViewModel.ReadingsListForSearch}">
+            <searchHandlers:CustomerSearchHandler.ItemTemplate>
+                <DataTemplate x:DataType="model:Reading">
+                    <Grid Margin="12,8" ColumnDefinitions="36,*">
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Brand100}, Dark={StaticResource Neutral700}}"
+                                StrokeShape="RoundRectangle 8" StrokeThickness="0"
+                                WidthRequest="36" HeightRequest="36">
+                            <Label Text="👤" FontSize="16"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Padding="10,0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding SearchBarReadingInfo}"
+                                   FontSize="14"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Neutral900}, Dark={StaticResource Neutral100}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </searchHandlers:CustomerSearchHandler.ItemTemplate>
+        </searchHandlers:CustomerSearchHandler>
+    </Shell.SearchHandler>
+
+    <Grid>
+        <CollectionView ItemsSource="{Binding AllReadings}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Reading">
+                    <Grid>
+                        <Frame Margin="12,6"
+                               Padding="0"
+                               CornerRadius="14"
+                               HasShadow="False"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                               BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:ReadingViewModel}}, Path=GoToCustomerDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="4,52,*,*" ColumnSpacing="0" Padding="0,12,12,12">
+                                <!-- Status bar -->
+                                <BoxView Grid.Column="0"
+                                         CornerRadius="4,0,0,4"
+                                         Color="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                         IsVisible="{Binding ReadingNotTaken}" />
+                                <BoxView Grid.Column="0"
+                                         CornerRadius="4,0,0,4"
+                                         Color="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                         IsVisible="{Binding ReadingTaken}" />
+
+                                <!-- Status dot icon -->
+                                <Border Grid.Column="1"
+                                        Margin="8,0"
+                                        StrokeShape="RoundRectangle 24"
+                                        StrokeThickness="0"
+                                        HeightRequest="40" WidthRequest="40"
+                                        VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="{AppThemeBinding Light={StaticResource Danger100}, Dark={StaticResource Neutral700}}" />
+                                    </Border.Background>
+                                    <Label Text="●" FontSize="22"
+                                           TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           IsVisible="{Binding ReadingNotTaken}" />
+                                    <Label Text="●" FontSize="22"
+                                           TextColor="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           IsVisible="{Binding ReadingTaken}" />
+                                </Border>
+
+                                <!-- Customer info -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
+                                    <Label Text="ERF NUMBER" Style="{StaticResource OverlineLabel}" />
+                                    <Label Text="{Binding ERF_NUMBER}"
+                                           Style="{StaticResource SubtitleLabel}"
+                                           TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}" />
+                                    <Label Text="{Binding METER_NUMBER}" Style="{StaticResource SmallLabel}" />
+                                    <Label Text="{Binding CUSTOMER_NAME}" Style="{StaticResource CaptionLabel}" />
+                                </VerticalStackLayout>
+
+                                <!-- Reading info -->
+                                <VerticalStackLayout Grid.Column="3" Spacing="3" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="READING" Style="{StaticResource OverlineLabel}" HorizontalOptions="End" />
+                                    <Label Text="{Binding CURRENT_READING}"
+                                           Style="{StaticResource LargeLabel}"
+                                           TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                           HorizontalOptions="End" />
+                                    <Label Text="{Binding AREA}"
+                                           Style="{StaticResource CaptionLabel}"
+                                           HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="16" Padding="40">
+                    <Image Source="nodata_icon.png" WidthRequest="80" HeightRequest="80"
+                           HorizontalOptions="Center" Opacity="0.5" />
+                    <Label Text="No readings found"
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Restart the app if the problem persists"
+                           Style="{StaticResource CaptionLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

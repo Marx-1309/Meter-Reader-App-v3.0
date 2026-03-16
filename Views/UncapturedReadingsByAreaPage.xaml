@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:SampleMauiMvvmApp.Models"
+             xmlns:viewmodel="clr-namespace:SampleMauiMvvmApp.ViewModels"
+             x:Class="SampleMauiMvvmApp.Views.UncapturedReadingsByAreaPage"
+             Title="{Binding Title}"
+             x:DataType="viewmodel:ReadingViewModel"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral950}}">
+
+    <Grid>
+        <CollectionView ItemsSource="{Binding AllReadings}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Reading">
+                    <Frame Margin="12,6" Padding="0" CornerRadius="14" HasShadow="False"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral800}}"
+                           BorderColor="{AppThemeBinding Light={StaticResource Neutral100}, Dark={StaticResource Neutral700}}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:ReadingViewModel}}, Path=GoToCustomerDetailsCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="4,52,*,*" Padding="0,12,12,12">
+                            <BoxView Grid.Column="0" CornerRadius="4,0,0,4"
+                                     Color="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                     IsVisible="{Binding ReadingNotTaken}" />
+                            <BoxView Grid.Column="0" CornerRadius="4,0,0,4"
+                                     Color="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                     IsVisible="{Binding ReadingTaken}" />
+
+                            <Border Grid.Column="1" Margin="8,0"
+                                    StrokeShape="RoundRectangle 24" StrokeThickness="0"
+                                    HeightRequest="40" WidthRequest="40"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource Danger100}, Dark={StaticResource Neutral700}}"
+                                    VerticalOptions="Center" HorizontalOptions="Center">
+                                <Label Text="●" FontSize="20"
+                                       TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       IsVisible="{Binding ReadingNotTaken}" />
+                                <Label Text="✓" FontSize="18" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Success500}, Dark={StaticResource Success500}}"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       IsVisible="{Binding ReadingTaken}" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
+                                <Label Text="ERF NUMBER" Style="{StaticResource OverlineLabel}" />
+                                <Label Text="{Binding ERF_NUMBER}"
+                                       Style="{StaticResource SubtitleLabel}"
+                                       TextColor="{AppThemeBinding Light={StaticResource Danger500}, Dark={StaticResource Danger500}}" />
+                                <Label Text="{Binding METER_NUMBER}" Style="{StaticResource SmallLabel}" />
+                                <Label Text="{Binding CUSTOMER_NAME}" Style="{StaticResource CaptionLabel}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="3" Spacing="3" VerticalOptions="Center" HorizontalOptions="End">
+                                <Label Text="READING" Style="{StaticResource OverlineLabel}" HorizontalOptions="End" />
+                                <Label Text="{Binding CURRENT_READING}"
+                                       Style="{StaticResource LargeLabel}"
+                                       HorizontalOptions="End" />
+                                <Label Text="{Binding AREA}" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16" Padding="40">
+                    <Image Source="nodata_icon.png" WidthRequest="80" HeightRequest="80"
+                           HorizontalOptions="Center" Opacity="0.5" />
+                    <Label Text="All readings captured!" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                    <Label Text="No uncaptured readings in this area" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

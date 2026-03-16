@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SampleMauiMvvmApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SampleMauiMvvmApp.Views"
+    xmlns:view="clr-namespace:SampleMauiMvvmApp.Views"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutBackground>
+        <SolidColorBrush Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Neutral900}}" />
+    </Shell.FlyoutBackground>
+
+    <!-- ══ Hidden loading page ══ -->
+    <ShellContent
+        ContentTemplate="{DataTemplate local:LoadingPage}"
+        Route="MenuPage"
+        FlyoutItemIsVisible="False" />
+
+    <!-- ══ Main Flyout Pages ══ -->
+    <FlyoutItem Route="MonthCustomerTabPage" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Not Captured" Icon="water_tap_thick.png"
+                      ContentTemplate="{DataTemplate view:UncapturedReadingsPage}" />
+        <ShellContent Title="Captured" Icon="data_entry_icon.jpg"
+                      ContentTemplate="{DataTemplate view:CapturedReadingsPage}" />
+        <ShellContent Title="Sync" Icon="cloud_sync_icon.png"
+                      ContentTemplate="{DataTemplate view:MonthPage}" />
+        <ShellContent Title="Locations" Icon="uncapturedlocation_logo.png"
+                      ContentTemplate="{DataTemplate view:LocationPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Route="AddNewFlyoutItem" Title="App Menu" Icon="menu_options_icon.png">
+        <ShellContent ContentTemplate="{DataTemplate view:MenuPage}" />
+    </FlyoutItem>
+
+    <!-- ══ Flyout Header ══ -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="220">
+            <!-- Gradient background -->
+            <BoxView>
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Brand500}, Dark={StaticResource Neutral900}}" Offset="0.0" />
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Brand300}, Dark={StaticResource Neutral800}}" Offset="1.0" />
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Padding="20"
+                                 Spacing="8">
+
+                <!-- Avatar -->
+                <Border BackgroundColor="#44FFFFFF"
+                        StrokeShape="RoundRectangle 44"
+                        StrokeThickness="2"
+                        Stroke="White"
+                        HeightRequest="88"
+                        WidthRequest="88"
+                        HorizontalOptions="Center">
+                    <Image Source="user_profile.png"
+                           Aspect="AspectFill"
+                           HeightRequest="88"
+                           WidthRequest="88" />
+                </Border>
+
+                <Label x:Name="lblUsername"
+                       FontSize="16"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       LineBreakMode="TailTruncation" />
+
+                <Label x:Name="lblUserSite"
+                       FontSize="13"
+                       TextColor="#CCFFFFFF"
+                       HorizontalOptions="Center"
+                       LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- ══ Flyout Footer ══ -->
+    <Shell.FlyoutFooter>
+        <Grid Padding="20,12"
+              BackgroundColor="{AppThemeBinding Light={StaticResource Neutral50}, Dark={StaticResource Neutral900}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Label Text="Meter Reader  ·  Kinetic Wizard"
+                   Style="{StaticResource CaptionLabel}"
+                   VerticalOptions="Center" />
+
+            <!-- Theme toggle in footer -->
+            <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                <Label Text="🌙" FontSize="14" VerticalOptions="Center" />
+                <Switch x:Name="ThemeSwitch"
+                        Toggled="OnFooterThemeToggled"
+                        VerticalOptions="Center"
+                        Scale="0.8" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Shell.FlyoutFooter>
+</Shell>
